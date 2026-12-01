@@ -140,7 +140,8 @@
             font-size: 16px;
         }
 
-        .email-form button {
+        .email-form button,
+        .event-form button {
             background-color: var(--text-dark);
             color: var(--white);
             border: none;
@@ -153,7 +154,8 @@
             transition: background-color 0.2s;
         }
 
-        .email-form button:hover {
+        .email-form button:hover,
+        .event-form button:hover {
             background-color: var(--accent-gold);
         }
 
@@ -161,6 +163,69 @@
             font-size: 14px;
             color: var(--text-medium);
             margin-top: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .email-form {
+                flex-direction: column;
+            }
+            .email-form-container {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Event inquiry */
+        .hero-cta {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 24px;
+            border: 1px solid var(--white);
+            border-radius: 2px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .hero-cta:hover {
+            background-color: var(--white);
+            color: var(--text-dark);
+        }
+
+        .feature a {
+            color: var(--text-dark);
+        }
+
+        .event-form {
+            display: grid;
+            gap: 15px;
+            max-width: 500px;
+            margin-top: 40px;
+        }
+
+        .event-form label {
+            display: block;
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+
+        .event-form input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 5px;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-family: var(--font-sans);
+            font-size: 16px;
+        }
+
+        .event-form button {
+            justify-self: start;
         }
 
         /* Feature List */
@@ -280,6 +345,7 @@
             <h1>AYLA</h1>
             <p class="subtitle">A working distillery in the Sierra foothills.</p>
             <p>Copper pot and column stills, running now.<br>Tasting room and event venue opening <strong>spring 2027</strong>.</p>
+            <a class="hero-cta" href="#events">Planning a 2027 event?</a>
         </div>
     </div>
 
@@ -314,7 +380,7 @@
             <div class="feature">
                 <div class="feature-status">SPRING 2027</div>
                 <h3>The Grove</h3>
-                <p>An open terrace under two-hundred-year-old oaks, tented for events from April through October — up to 150 seated. Weddings, private celebrations, and corporate gatherings.</p>
+                <p>An open terrace under two-hundred-year-old oaks, tented for events from April through October — up to 150 seated. Weddings, private celebrations, and corporate gatherings. <a href="#events">Ask about a date</a>.</p>
             </div>
         </section>
 
@@ -338,7 +404,7 @@
         </section>
 
                         <!-- Section 3: Events -->
-        <section>
+        <section id="events">
             <div class="section-label">WE'VE DONE THIS BEFORE</div>
             <h2>Not our first gathering.</h2>
             <p>Before the stills were running, we hosted receptions right on the distillery floor — like this baptism dinner in 2025. These days the production floor is for production, and celebrations move to the tasting room or outside to The Grove, under the oaks. But it's why we know a party works here.</p>
@@ -346,6 +412,25 @@
                 <img src="assets/event_dinner.jpg" alt="The distillery floor set with round tables for a past reception">
                 <figcaption>August 2025 — the production floor, set for a baptism reception.</figcaption>
             </figure>
+
+            <h3 style="margin-top:60px; font-size:22px;">Planning something for 2027?</h3>
+            <p>Tell us roughly when and how many. We'll write back ourselves.</p>
+            <form class="event-form" action="https://formspree.io/f/xljranwd" method="POST">
+                <input type="hidden" name="_subject" value="Event inquiry - ayladistillery.com">
+                <label>Your name
+                    <input type="text" name="name" autocomplete="name" required>
+                </label>
+                <label>Email
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label>Date or month you have in mind
+                    <input type="text" name="event_date">
+                </label>
+                <label>Approximate guest count
+                    <input type="number" name="guests" min="1" inputmode="numeric">
+                </label>
+                <button type="submit">SEND INQUIRY</button>
+            </form>
         </section>
 
         <!-- Section 4: What We're Building -->
