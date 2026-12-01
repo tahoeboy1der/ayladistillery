@@ -27,6 +27,27 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="canonical" href="https://www.ayladistillery.com/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Distillery",
+        "name": "Ayla Distillery",
+        "url": "https://www.ayladistillery.com/",
+        "image": "https://www.ayladistillery.com/assets/og-image.jpg",
+        "description": "A working craft distillery in the Sierra foothills above Sonora, California. Events at The Grove from spring 2027; tasting room opening summer 2027.",
+        "telephone": "+1-209-370-2190",
+        "email": "info@ayladistillery.com",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "21299 Old Sonora Columbia Rd",
+            "addressLocality": "Sonora",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+        },
+        "sameAs": ["https://instagram.com/ayladistillery"]
+    }
+    </script>
     <style>
         :root {
             --bg-color: #e2ddc9;
@@ -282,6 +303,12 @@
             }
         }
 
+        .image-grid figure:not(.full-width) img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+        }
+
         img {
             max-width: 100%;
             height: auto;
@@ -324,6 +351,8 @@
         }
 
         .footer-links a {
+            display: inline-block;
+            padding: 6px 2px;
             color: rgba(212, 220, 236, 0.78);
             text-decoration: none;
             margin: 0 10px;
@@ -344,15 +373,45 @@
 
         .footer-meta {
             font-size: 12px;
-            color: rgba(212, 220, 236, 0.5);
+            color: #80879a;
             margin-bottom: 5px;
+        }
+
+        /* Accessibility helpers */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+            top: 10px;
+            z-index: 10;
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 10px 16px;
+            border-radius: 2px;
         }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Hero Section -->
-    <div class="hero">
+    <header class="hero">
         <img src="assets/full_still.jpg" alt="Ayla Distillery copper stills" class="hero-bg">
         <div class="hero-content container">
             <p class="location">Sonora, California &middot; Tuolumne County</p>
@@ -361,15 +420,17 @@
             <p>Copper pot and column stills, running now.<br>Events at The Grove from <strong>spring 2027</strong>; tasting room opening <strong>summer 2027</strong>.</p>
             <a class="hero-cta" href="#events">Planning a 2027 event?</a>
         </div>
-    </div>
+    </header>
 
+    <main id="main">
     <div class="container">
         <!-- Email Collector Form -->
         <div class="email-form-container">
             <div class="section-label">KEEP ME POSTED</div>
             <form class="email-form" action="https://formspree.io/f/xljranwd" method="POST">
-                <input type="email" name="email" placeholder="Enter your email address" required>
-                <button type="submit">SUBSCRIBE</button>
+                <label class="visually-hidden" for="email-top">Email address</label>
+                <input type="email" id="email-top" name="email" placeholder="Enter your email address" required>
+                <button type="submit">KEEP ME POSTED</button>
             </form>
             <p class="form-note">No newsletter. We'll write when the tasting room opens and when event dates are released.</p>
         </div>
@@ -475,11 +536,13 @@
             <p style="color: rgba(212, 220, 236, 0.78); max-width: 600px; margin: 0 auto 40px;">One note when the tasting room opens, and one when event dates are released. Nothing else, and nothing to anyone else.</p>
             
             <form class="email-form" action="https://formspree.io/f/xljranwd" method="POST" style="margin-bottom: 60px;">
-                <input type="email" name="email" placeholder="Enter your email address" required>
+                <label class="visually-hidden" for="email-bottom">Email address</label>
+                <input type="email" id="email-bottom" name="email" placeholder="Enter your email address" required>
                 <button type="submit" style="background-color: var(--white); color: var(--dark-section);">KEEP ME POSTED</button>
             </form>
         </div>
     </div>
+    </main>
 
     <footer>
         <div class="container">
