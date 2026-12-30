@@ -57,6 +57,7 @@
             --accent-light: #ce9749;
             --white: #ffffff;
             --dark-section: #101525;
+            --border-input: #857a68;
             --font-serif: Georgia, serif;
             --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
         }
@@ -129,6 +130,27 @@
             margin-bottom: 40px;
         }
 
+        .site-nav {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            gap: 8px clamp(14px, 4vw, 36px);
+            margin: -76px 0 60px;
+        }
+
+        .site-nav a {
+            padding: 10px 0;
+            color: var(--white);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .site-nav a:hover {
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
         /* Section Styling */
         section {
             padding: 80px 0;
@@ -169,7 +191,7 @@
             flex-grow: 1;
             min-width: 0;
             padding: 12px 15px;
-            border: 1px solid #ccc;
+            border: 1px solid var(--border-input);
             border-radius: 2px;
             font-family: var(--font-sans);
             font-size: 16px;
@@ -210,13 +232,15 @@
         }
 
         /* Event inquiry */
-        .hero-cta {
+        .hero-cta,
+        .button-link {
             display: inline-block;
             margin-top: 25px;
             padding: 12px 24px;
             border: 1px solid var(--white);
             border-radius: 2px;
-            color: var(--white);
+            background-color: var(--white);
+            color: var(--text-dark);
             text-decoration: none;
             font-size: 14px;
             font-weight: bold;
@@ -226,8 +250,49 @@
         }
 
         .hero-cta:hover {
-            background-color: var(--white);
-            color: var(--text-dark);
+            background-color: transparent;
+            color: var(--white);
+        }
+
+        .button-link {
+            border-color: var(--text-dark);
+            background-color: var(--text-dark);
+            color: var(--white);
+        }
+
+        .button-link:hover {
+            border-color: var(--accent-gold);
+            background-color: var(--accent-gold);
+        }
+
+        /* The Grove */
+        .grove-photo {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin: 40px 0 10px;
+            padding: 25px 0;
+            border-top: 1px solid var(--border-input);
+            border-bottom: 1px solid var(--border-input);
+        }
+
+        .facts dt {
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+
+        .facts dd {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-size: 20px;
+            line-height: 1.3;
         }
 
         .feature a {
@@ -253,7 +318,7 @@
             box-sizing: border-box;
             margin-top: 5px;
             padding: 12px 15px;
-            border: 1px solid #ccc;
+            border: 1px solid var(--border-input);
             border-radius: 2px;
             font-family: var(--font-sans);
             font-size: 16px;
@@ -378,6 +443,19 @@
         }
 
         /* Accessibility helpers */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 3px;
+        }
+
+        .hero a:focus-visible,
+        .dark-section :focus-visible,
+        footer a:focus-visible {
+            outline-color: var(--white);
+        }
+
         .visually-hidden {
             position: absolute;
             width: 1px;
@@ -413,27 +491,39 @@
     <!-- Hero Section -->
     <header class="hero">
         <img src="assets/full_still.jpg" alt="Ayla Distillery copper stills" class="hero-bg">
+        <nav class="site-nav" aria-label="Main">
+            <a href="#grove">The Grove</a>
+            <a href="#tasting-room">Tasting room</a>
+            <a href="#stills">Stills</a>
+            <a href="#contact">Contact</a>
+        </nav>
         <div class="hero-content container">
             <p class="location">Sonora, California &middot; Tuolumne County</p>
             <h1>AYLA</h1>
             <p class="subtitle">A working distillery in the Sierra foothills.</p>
             <p>Copper pot and column stills, running now.<br>Events at The Grove from <strong>spring 2027</strong>; tasting room opening <strong>summer 2027</strong>.</p>
-            <a class="hero-cta" href="#events">Planning a 2027 event?</a>
+            <a class="hero-cta" href="#inquire">Ask about a 2027 date</a>
         </div>
     </header>
 
     <main id="main">
     <div class="container">
-        <!-- Email Collector Form -->
-        <div class="email-form-container">
-            <div class="section-label">KEEP ME POSTED</div>
-            <form class="email-form" action="https://formspree.io/f/xljranwd" method="POST">
-                <label class="visually-hidden" for="email-top">Email address</label>
-                <input type="email" id="email-top" name="email" placeholder="Enter your email address" required>
-                <button type="submit">KEEP ME POSTED</button>
-            </form>
-            <p class="form-note">No newsletter. We'll write when the tasting room opens and when event dates are released.</p>
-        </div>
+        <!-- The Grove -->
+        <section id="grove">
+            <div class="section-label">THE GROVE &middot; SPRING 2027</div>
+            <h2>Long tables under two-hundred-year-old oaks.</h2>
+            <figure style="margin:0;">
+                <img src="assets/grove_oak.jpg" class="grove-photo" alt="One of the heritage oaks at The Grove">
+                <figcaption>One of the oaks at The Grove, while the terrace was being graded.</figcaption>
+            </figure>
+            <dl class="facts">
+                <div><dt>Guests</dt><dd>Up to 150 seated</dd></div>
+                <div><dt>Season</dt><dd>April through October</dd></div>
+                <div><dt>Setting</dt><dd>Open terrace, tented</dd></div>
+            </dl>
+            <p>For weddings, private celebrations, and corporate gatherings, next to a working distillery. Tell us roughly when and how many, and we'll write back ourselves.</p>
+            <a class="button-link" href="#inquire">Ask about a date</a>
+        </section>
 
         <!-- Section 1: What Ayla Is -->
         <section>
@@ -446,7 +536,7 @@
                 <p>Copper pot and column stills, fermenters, and a bottling line. Everything poured here is made here.</p>
             </div>
 
-            <div class="feature">
+            <div class="feature" id="tasting-room">
                 <div class="feature-status">SUMMER 2027</div>
                 <h3>The tasting room</h3>
                 <p>A bar and a glass wall onto the production floor, so you can watch a run while you drink what came off the last one.  Seats 50, and 70 with the covered terrace beside it.</p>
@@ -455,12 +545,23 @@
             <div class="feature">
                 <div class="feature-status">SPRING 2027</div>
                 <h3>The Grove</h3>
-                <p>An open terrace under two-hundred-year-old oaks, tented for events from April through October — up to 150 seated. Weddings, private celebrations, and corporate gatherings. <a href="#events">Ask about a date</a>.</p>
+                <p>An open terrace under two-hundred-year-old oaks, tented for events from April through October — up to 150 seated. Weddings, private celebrations, and corporate gatherings. <a href="#grove">See The Grove</a>.</p>
             </div>
         </section>
 
+        <!-- Email Collector Form -->
+        <div class="email-form-container">
+            <div class="section-label">KEEP ME POSTED</div>
+            <form class="email-form" action="https://formspree.io/f/xljranwd" method="POST">
+                <label class="visually-hidden" for="email-top">Email address</label>
+                <input type="email" id="email-top" name="email" placeholder="Enter your email address" required>
+                <button type="submit">KEEP ME POSTED</button>
+            </form>
+            <p class="form-note">No newsletter. We'll write when the tasting room opens and when event dates are released.</p>
+        </div>
+
         <!-- Section 2: The Stills -->
-        <section>
+        <section id="stills">
             <div class="section-label">THE STILLS</div>
             <h2>Copper on one side,<br>stainless on the other.</h2>
             <p>A traditional copper pot for character, and column stills for clarity. It's the part of the building people photograph.</p>
@@ -488,7 +589,7 @@
                 <figcaption>August 2025 — the production floor, set for a baptism reception.</figcaption>
             </figure>
 
-            <h3 style="margin-top:60px; font-size:22px;">Planning something for 2027?</h3>
+            <h3 id="inquire" style="margin-top:60px; font-size:22px;">Planning something for 2027?</h3>
             <p>Tell us roughly when and how many. We'll write back ourselves.</p>
             <form class="event-form" action="https://formspree.io/f/xljranwd" method="POST">
                 <input type="hidden" name="_subject" value="Event inquiry - ayladistillery.com">
@@ -513,16 +614,14 @@
             <div class="section-label" style="color:var(--text-dark)">WHAT WE'RE BUILDING</div>
             <h2>Events by spring. Tasting room by summer.</h2>
             <p>The distillery has been running for a while. What's going in around it is the rest of the place.</p>
-            <p>Over this winter the <strong>tasting room</strong> gets its interior — a bar milled from oaks that came off this hill, cut years ago and left to season, and a glass wall onto the production floor.</p>
-            <p>Outside, <strong>The Grove</strong> — the open ground under the old oaks — is graded and compacted, ready for tented ceremonies and long tables by spring.</p>
             <div class="image-grid">
-                <figure>
+                <div>
+                    <p style="margin-top:0;">Over this winter the <strong>tasting room</strong> gets its interior — a bar milled from oaks that came off this hill, cut years ago and left to season, and a glass wall onto the production floor.</p>
+                    <p>Outside, <strong>The Grove</strong> — the open ground under the old oaks — is graded and compacted, ready for tented ceremonies and long tables by spring.</p>
+                </div>
+                <figure style="margin:0;">
                     <img src="assets/grove_terrace.jpg" loading="lazy" alt="Grading the Grove among the oaks">
                     <figcaption>August 2026 — grading the terrace under the oaks.</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/grove_oak.jpg" loading="lazy" alt="One of the heritage oaks on the terrace">
-                    <figcaption>The oaks we're building around.</figcaption>
                 </figure>
             </div>
         </section>
@@ -544,7 +643,7 @@
     </div>
     </main>
 
-    <footer>
+    <footer id="contact">
         <div class="container">
             <div class="footer-links">
                 <a href="mailto:info@ayladistillery.com">info@ayladistillery.com</a>
